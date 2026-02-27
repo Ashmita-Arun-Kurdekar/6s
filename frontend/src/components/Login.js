@@ -19,25 +19,21 @@ function Login({ onLogin }) {
         });
     };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setError('');
-        setLoading(true);
+   const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
 
-        try {
-            const response = await axios.post(
-                'http://localhost:5000/api/auth/login',
-                formData
-            );
-            
-            onLogin(response.data.user, response.data.token);
-            navigate('/dashboard');
-        } catch (err) {
-            setError(err.response?.data?.message || 'Invalid credentials');
-        } finally {
-            setLoading(false);
-        }
-    };
+    try {
+        const response = await axios.post('/api/auth/login', formData);
+        onLogin(response.data.user, response.data.token);
+        navigate('/dashboard');
+    } catch (err) {
+        setError(err.response?.data?.message || 'Invalid credentials');
+    } finally {
+        setLoading(false);
+    }
+};
 
     return (
         <div style={styles.container}>

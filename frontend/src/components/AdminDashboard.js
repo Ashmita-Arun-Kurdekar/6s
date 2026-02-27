@@ -29,26 +29,26 @@ function AdminDashboard({ user }) {
     }, [filters]);
 
     const fetchComplaints = async () => {
-        setLoading(true);
-        try {
-            const token = localStorage.getItem('token');
-            const queryParams = new URLSearchParams();
-            if (filters.status) queryParams.append('status', filters.status);
-            if (filters.category) queryParams.append('category', filters.category);
-            if (filters.priority) queryParams.append('priority', filters.priority);
-            
-            const response = await axios.get(`http://localhost:5000/api/complaints/all?${queryParams}`, {
-                headers: { Authorization: `Bearer ${token}` }
-            });
-            
-            setComplaints(response.data.complaints);
-            setStats(response.data.stats);
-        } catch (error) {
-            console.error('Error fetching complaints:', error);
-        } finally {
-            setLoading(false);
-        }
-    };
+    setLoading(true);
+    try {
+        const token = localStorage.getItem('token');
+        const queryParams = new URLSearchParams();
+        if (filters.status) queryParams.append('status', filters.status);
+        if (filters.category) queryParams.append('category', filters.category);
+        if (filters.priority) queryParams.append('priority', filters.priority);
+        
+        const response = await axios.get(`/api/complaints/all?${queryParams}`, {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+        
+        setComplaints(response.data.complaints);
+        setStats(response.data.stats);
+    } catch (error) {
+        console.error('Error fetching complaints:', error);
+    } finally {
+        setLoading(false);
+    }
+};
 
     const handleFilterChange = (e) => {
         setFilters({
@@ -82,19 +82,19 @@ function AdminDashboard({ user }) {
     };
 
     const handleUpdateSubmit = async (e) => {
-        e.preventDefault();
-        try {
-            const token = localStorage.getItem('token');
-            await axios.put(`http://localhost:5000/api/complaints/${selectedComplaint._id}`, updateData, {
-                headers: { Authorization: `Bearer ${token}` }
-            });
-            
-            setSelectedComplaint(null);
-            fetchComplaints();
-        } catch (error) {
-            console.error('Error updating complaint:', error);
-        }
-    };
+    e.preventDefault();
+    try {
+        const token = localStorage.getItem('token');
+        await axios.put(`/api/complaints/${selectedComplaint._id}`, updateData, {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+        
+        setSelectedComplaint(null);
+        fetchComplaints();
+    } catch (error) {
+        console.error('Error updating complaint:', error);
+    }
+};
 
     const getStatusColor = (status) => {
         switch(status) {

@@ -24,46 +24,31 @@ function StudentDashboard({ user }) {
 
     const dashboardRef = useRef(null);
 
-    const fetchComplaints = async (showRefreshToast = false) => {
-        if (showRefreshToast) setRefreshing(true);
-        setLoading(true);
+   const fetchComplaints = async () => {
+    setLoading(true);
+    try {
+        const token = localStorage.getItem('token');
+        const response = await axios.get('/api/complaints/my-complaints', {
+            headers: { Authorization: `Bearer ${token}` }
+        });
         
-        try {
-            const token = localStorage.getItem('token');
-            const response = await axios.get('http://localhost:5000/api/complaints/my-complaints', {
-                headers: { Authorization: `Bearer ${token}` }
-            });
-            
-            const complaintsData = response.data.complaints || response.data;
-            setComplaints(complaintsData);
-            
-            // Calculate stats
-            const newStats = {
-                total: complaintsData.length,
-                pending: complaintsData.filter(c => c.status === 'pending').length,
-                inProgress: complaintsData.filter(c => c.status === 'in-progress').length,
-                resolved: complaintsData.filter(c => c.status === 'resolved').length
-            };
-            setStats(newStats);
-
-            if (showRefreshToast) {
-                toast.info('📊 Dashboard updated!', {
-                    position: "top-right",
-                    autoClose: 2000,
-                    className: 'toast-info'
-                });
-            }
-        } catch (error) {
-            console.error('Error fetching complaints:', error);
-            toast.error('Failed to refresh data', {
-                position: "top-right",
-                autoClose: 3000
-            });
-        } finally {
-            setLoading(false);
-            setRefreshing(false);
-        }
-    };
+        const complaintsData = response.data.complaints || response.data;
+        setComplaints(complaintsData);
+        
+        // Calculate stats
+        const newStats = {
+            total: complaintsData.length,
+            pending: complaintsData.filter(c => c.status === 'pending').length,
+            inProgress: complaintsData.filter(c => c.status === 'in-progress').length,
+            resolved: complaintsData.filter(c => c.status === 'resolved').length
+        };
+        setStats(newStats);
+    } catch (error) {
+        console.error('Error fetching complaints:', error);
+    } finally {
+        setLoading(false);
+    }
+};
 
     useEffect(() => {
         fetchComplaints();

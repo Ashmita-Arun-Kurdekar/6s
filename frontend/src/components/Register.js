@@ -22,36 +22,33 @@ function Register({ onLogin }) {
         });
     };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setError('');
+   const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
 
-        if (formData.password !== formData.confirmPassword) {
-            setError('Passwords do not match');
-            return;
-        }
+    if (formData.password !== formData.confirmPassword) {
+        setError('Passwords do not match');
+        return;
+    }
 
-        setLoading(true);
+    setLoading(true);
 
-        try {
-            const response = await axios.post(
-                'http://localhost:5000/api/auth/register',
-                {
-                    name: formData.name,
-                    email: formData.email,
-                    password: formData.password,
-                    roomNumber: formData.roomNumber
-                }
-            );
-            
-            onLogin(response.data.user, response.data.token);
-            navigate('/dashboard');
-        } catch (err) {
-            setError(err.response?.data?.message || 'Registration failed');
-        } finally {
-            setLoading(false);
-        }
-    };
+    try {
+        const response = await axios.post('/api/auth/register', {
+            name: formData.name,
+            email: formData.email,
+            password: formData.password,
+            roomNumber: formData.roomNumber
+        });
+        
+        onLogin(response.data.user, response.data.token);
+        navigate('/dashboard');
+    } catch (err) {
+        setError(err.response?.data?.message || 'Registration failed');
+    } finally {
+        setLoading(false);
+    }
+};
 
     return (
         <div style={styles.container}>

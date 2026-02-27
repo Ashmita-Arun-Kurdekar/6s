@@ -36,49 +36,40 @@ function ComplaintForm({ onSubmit, onCancel }) {
     };
 
     const handleSubmit = async (e) => {
-        e.preventDefault();
-        setError('');
-        setSuccess('');
-        setLoading(true);
+    e.preventDefault();
+    setError('');
+    setLoading(true);
 
-        // Validation
-        if (!formData.title || formData.title.length < 5) {
-            setError('Title must be at least 5 characters');
-            setLoading(false);
-            return;
-        }
-        if (!formData.description || formData.description.length < 10) {
-            setError('Description must be at least 10 characters');
-            setLoading(false);
-            return;
-        }
+    // Validation
+    if (!formData.title || formData.title.length < 5) {
+        setError('Title must be at least 5 characters');
+        setLoading(false);
+        return;
+    }
+    if (!formData.description || formData.description.length < 10) {
+        setError('Description must be at least 10 characters');
+        setLoading(false);
+        return;
+    }
 
-        try {
-            const token = localStorage.getItem('token');
-            
-            const response = await axios.post(
-                'http://localhost:5000/api/complaints',
-                formData,
-                {
-                    headers: { 
-                        'Authorization': `Bearer ${token}`,
-                        'Content-Type': 'application/json'
-                    }
-                }
-            );
+    try {
+        const token = localStorage.getItem('token');
+        
+        const response = await axios.post('/api/complaints', formData, {
+            headers: { 
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
 
-            setSuccess('Complaint submitted successfully!');
-            setTimeout(() => {
-                onSubmit(response.data.complaint);
-            }, 1500);
-
-        } catch (err) {
-            setError(err.response?.data?.message || 'Failed to submit complaint');
-        } finally {
-            setLoading(false);
-        }
-    };
-
+        onSubmit(response.data.complaint);
+        
+    } catch (err) {
+        setError(err.response?.data?.message || 'Failed to submit complaint');
+    } finally {
+        setLoading(false);
+    }
+};
     return (
         <div style={styles.container}>
             {error && (
