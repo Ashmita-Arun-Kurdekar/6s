@@ -1,0 +1,116 @@
+# 🏢 HostelOps - Smart Hostel Complaint & Maintenance Management System
+
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![React](https://img.shields.io/badge/React-18.2.0-61dafb)
+![Node](https://img.shields.io/badge/Node-18.x-339933)
+![MongoDB](https://img.shields.io/badge/MongoDB-6.0-47A248)
+![Docker](https://img.shields.io/badge/Docker-✔️-2496ED)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+## 📋 Table of Contents
+- [Project Overview](#project-overview)
+- [Problem Statement](#problem-statement)
+- [Solution](#solution)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [Installation Guide](#installation-guide)
+- [Docker Setup](#docker-setup)
+- [API Documentation](#api-documentation)
+- [Database Schema](#database-schema)
+- [Usage Guide](#usage-guide)
+- [Project Structure](#project-structure)
+- [Environment Variables](#environment-variables)
+- [Troubleshooting](#troubleshooting)
+- [Contributing](#contributing)
+- [License](#license)
+
+---
+
+## 🎯 Project Overview
+
+**HostelOps** is a full-stack web application designed to digitize and streamline the complaint management process in college hostels. It replaces traditional manual registers with a centralized digital platform where students can submit maintenance requests and administrators can track, manage, and resolve them efficiently.
+
+---
+
+## ❌ Problem Statement
+
+In most college hostels today:
+- 📝 Complaints are written in physical registers that often get lost
+- 💬 Informal communication (WhatsApp, calls) leads to no tracking
+- ⏱️ No priority system for urgent issues
+- 👨‍💼 Admins have no overview of pending complaints
+- 📊 No data for analysis or accountability
+- 🔄 No way for students to track complaint status
+
+---
+
+## ✅ Solution
+
+HostelOps provides:
+- 🎓 **Student Module**: Register, login, submit complaints, track status
+- 👑 **Admin Module**: View all complaints, update status, add remarks, assign staff
+- 🔐 **Secure Authentication**: JWT-based login with password hashing
+- 🐳 **Docker Containerization**: Easy deployment anywhere
+- 📱 **Responsive Design**: Works on all devices
+
+---
+
+## ✨ Features
+
+### 👨‍🎓 Student Features
+- ✅ Register new account
+- ✅ Secure login
+- ✅ Submit complaints with:
+  - Title & Description
+  - Category (Plumbing, Electrical, Carpentry, Cleaning, Other)
+  - Priority (Low, Medium, High, Urgent)
+- ✅ View all personal complaints
+- ✅ Track complaint status in real-time
+- ✅ Filter complaints by status
+- ✅ Expand complaints to see details
+
+### 👨‍💼 Admin Features
+- ✅ View all complaints from all students
+- ✅ Filter complaints by status, category, priority
+- ✅ Update complaint status (Pending → In-Progress → Resolved/Rejected)
+- ✅ Add remarks to complaints
+- ✅ Assign complaints to staff members
+- ✅ View statistics dashboard
+- ✅ See urgent complaints highlighted
+
+---
+
+## 🛠️ Technology Stack
+
+### Frontend
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| React.js | 18.2.0 | UI Library |
+| React Router | 6.15.0 | Navigation |
+| Axios | 1.5.0 | HTTP Client |
+| React Icons | 4.11.0 | Icons |
+
+### Backend
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| Node.js | 18.x | Runtime |
+| Express | 4.18.2 | Web Framework |
+| MongoDB | 6.0 | Database |
+| Mongoose | 7.5.0 | ODM |
+| JWT | 9.0.2 | Authentication |
+| bcryptjs | 2.4.3 | Password Hashing |
+| CORS | 2.8.5 | Cross-Origin Resource Sharing |
+| dotenv | 16.3.1 | Environment Variables |
+
+### DevOps
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| Docker | Latest | Containerization |
+| Docker Compose | Latest | Multi-container Orchestration |
+| Nginx | Alpine | Reverse Proxy |
+| Git | Latest | Version Control |
+
+---
+
+## 🏗️ System Architecture
